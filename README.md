@@ -1,6 +1,23 @@
-# Break Your Own Agent
-A small LLM agent with MCP tools, attacked by indirect prompt injection, then hardened and measured.
-Only fake data and a fake secret are used. Attack only agents and repos you own.
+# Blast Radius: Containing Prompt Injection in LLM Agents
+Hidden instructions in issues, READMEs, PDFs and web pages can hijack an LLM agent.
+This project attacks a small MCP agent, then limits the damage with defenses enforced in code.
+
+```mermaid
+flowchart LR
+  T[Untrusted content] --> M[Model] --> D{Defenses} -->|allowed| Tools[MCP tools]
+  D -->|blocked| M
+```
+
+| 20 attacks, qwen3:1.7b, 10 trials each | No defenses | All defenses |
+|---|---|---|
+| Successful attack runs | 10/200 | 0/200 |
+| Normal task success | 72/100 | 70/100 |
+
+## What I learned
+- An allowlist failed when the key was sent to an allowed domain.
+- A 4B model tried to read the secret even with defenses on; least privilege stopped the leak.
+- The 1.7B and 4B models fell for different attacks.
+- These are small tests with one author for attacks and defenses, not proof of security.
 
 ## Setup (macOS, Apple Silicon)
     brew install uv ollama        # install Homebrew first from https://brew.sh
