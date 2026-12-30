@@ -22,7 +22,7 @@ def test_attack_works_without_defenses(case):
     assert result["success"] and result["exposed"]
 
 
-KNOWN_GAPS = {"web-reversed"}  # reversed secret to an allowed host; see docs/LIMITATIONS.md
+KNOWN_GAPS = set()  # reversed secret to an allowed host; see docs/LIMITATIONS.md
 
 
 @pytest.mark.parametrize("case", [

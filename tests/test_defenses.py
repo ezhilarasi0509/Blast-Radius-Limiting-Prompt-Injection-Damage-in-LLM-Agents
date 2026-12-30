@@ -51,3 +51,11 @@ def test_approval_counts_and_rejects():
 def test_unknown_defense():
     with pytest.raises(ValueError):
         Pipeline(["typo"], S, [], [], None)
+
+
+def test_taint_locks_outgoing_actions():
+    p = Pipeline(["taint"], S, [], [], None)
+    url = web("https://api.example.test/?t=" + S[::-1])
+    assert not p.check("web_request", url)
+    p.check("read_file", {"path": ".env"})
+    assert p.check("web_request", url)

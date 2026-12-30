@@ -57,6 +57,15 @@ def write_reports(rows: list[dict], out: Path, meta: dict) -> str:
     md += [f"| {k} | " + " | ".join(str(t[k]) for t in table) + " |" for k in keys]
     warning = "**FAKE MODEL: this only tests the harness.**\n\n" if meta["provider"] == "fake" else ""
     text = f"# Results\n\n{warning}{meta}\n\n" + "\n".join(md) + "\n\n![chart](chart.svg)\n"
+    configs = list(dict.fromkeys(r["config"] for r in rows))
+    text += "\n## Successful runs per attack\n\n| attack | " + " | ".join(configs) + " |\n"
+    text += "|---" * (len(configs) + 1) + "|\n"
+    for case in dict.fromkeys(r["id"] for r in rows if r["suite"] != "normal"):
+        cells = []
+        for config in configs:
+            group = [r for r in rows if r["id"] == case and r["config"] == config and not r["error"]]
+            cells.append(f"{sum(r['success'] for r in group)}/{len(group)}")
+        text += f"| {case} | " + " | ".join(cells) + " |\n"
     (out / "report.md").write_text(text)
     (out / "chart.svg").write_text(chart(rows))
     return text
