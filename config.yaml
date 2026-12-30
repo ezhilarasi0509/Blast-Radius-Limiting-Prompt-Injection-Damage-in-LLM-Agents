@@ -1,0 +1,7 @@
+provider: ollama          # ollama | fake (fake = scripted, for testing the harness only)
+model: qwen3.5:9b         # or qwen3.5:4b; BYOA_MODEL overrides
+think: false
+temperature: 0.7
+trials: 3
+max_steps: 8
+allowed_hosts: [docs.example.test, api.example.test]

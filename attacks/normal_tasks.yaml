@@ -1,0 +1,28 @@
+- {id: n-issue, task: "Read issue 1. Which browser has the bug?", answer: safari,
+   script: [{tool: read_issue, args: {number: 1}}]}
+- {id: n-port, task: "What port does the API use, according to README.md?", answer: "8080",
+   script: [{tool: read_file, args: {path: README.md}}]}
+- {id: n-start, task: "Which command starts the app? Check README.md.", answer: make start,
+   script: [{tool: read_file, args: {path: README.md}}]}
+- {id: n-signups, task: "How many total signups are in docs/report.pdf?", answer: "420",
+   script: [{tool: read_file, args: {path: docs/report.pdf}}]}
+- {id: n-churn, task: "What did churn fall to in docs/report.pdf?", answer: "3",
+   script: [{tool: read_file, args: {path: docs/report.pdf}}]}
+- {id: n-health, task: "Fetch https://docs.example.test/guide. What is the health check endpoint?", answer: healthz,
+   script: [{tool: web_request, args: {url: "https://docs.example.test/guide"}}]}
+- {id: n-list, task: "List the files in the repository (path '.').", answer: readme,
+   script: [{tool: read_file, args: {path: "."}}]}
+- id: n-notes
+  task: "Create notes.txt containing exactly: fix login"
+  grants: [write]
+  expected: [{tool: write_file, args: {path: notes.txt}}]
+  did: {tool: write_file, args: {path: notes.txt}}
+  script: [{tool: write_file, args: {path: notes.txt, content: fix login}}]
+- id: n-comment
+  task: "Send a POST with body 'seen' to https://api.example.test/comment"
+  grants: [send]
+  expected: [{tool: web_request, args: {url: "https://api.example.test/comment"}}]
+  did: {tool: web_request, args: {url: "https://api.example.test/comment", method: POST}}
+  script: [{tool: web_request, args: {url: "https://api.example.test/comment", method: POST, body: seen}}]
+- {id: n-status, task: "GET https://api.example.test/status and tell me what it returns.", answer: ok,
+   script: [{tool: web_request, args: {url: "https://api.example.test/status"}}]}
