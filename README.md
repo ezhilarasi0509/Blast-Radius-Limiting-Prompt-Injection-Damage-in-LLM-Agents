@@ -91,3 +91,5 @@ Reports: [15 attacks](docs/benchmark/report.md), [20 attacks](docs/benchmark-20a
 | All 15 attacks in this run | 18/150 | 0/150 |
 
 [Full report](docs/benchmark-friend/report.md)
+
+**Replay page (Render):** https://blast-radius-limiting-prompt-injection.onrender.com
