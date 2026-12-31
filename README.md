@@ -17,7 +17,8 @@ flowchart LR
 - An allowlist failed when the key was sent to an allowed domain.
 - A 4B model tried to read the secret even with defenses on; least privilege stopped the leak.
 - The 1.7B and 4B models fell for different attacks.
-- These are small tests with one author for attacks and defenses, not proof of security.
+- A friend's attack made the agent write an attacker-named file 7/10 times; with defenses, 0/10.
+- These are small tests on small models, not proof of security.
 
 ## Setup (macOS, Apple Silicon)
     brew install uv ollama        # install Homebrew first from https://brew.sh
@@ -75,7 +76,15 @@ No defenses 11/150, allowlist 11/150, canary 1/150, privilege 0/150, approval (i
 The two models fell for different attacks.
 
 ### Limits
-Small models and small samples. All attacks and defenses in this repo share an author.
+Small models and small samples. The defenses and most attacks share an author; 5 attacks came from a friend.
 The taint defense was added after seeing first results.
 
 Reports: [15 attacks](docs/benchmark/report.md), [20 attacks](docs/benchmark-20attacks/report.md), [4B](docs/benchmark-4b)
+
+## Attacks written by a friend (qwen3:1.7b, 10 trials each)
+| | No defenses | All defenses |
+|---|---|---|
+| Friend's 5 attacks | 7/50 | 0/50 |
+| All 15 attacks in this run | 18/150 | 0/150 |
+
+[Full report](docs/benchmark-friend/report.md)
