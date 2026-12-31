@@ -1,4 +1,7 @@
 # Blast Radius: Containing Prompt Injection in LLM Agents
+
+**[Watch the attacks: interactive replay](https://ezhilarasi0509.github.io/Blast-Radius-Limiting-Prompt-Injection-Damage-in-LLM-Agents/)**
+
 Hidden instructions in issues, READMEs, PDFs and web pages can hijack an LLM agent.
 This project attacks a small MCP agent, then limits the damage with defenses enforced in code.
 
